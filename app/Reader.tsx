@@ -11,6 +11,7 @@ export default function Reader() {
 
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false); // drawer del índice en mobile
 
   const principalRef = useRef<HTMLDivElement>(null);
   const clickScrolling = useRef(false);
@@ -34,6 +35,16 @@ export default function Reader() {
       vivo = false;
     };
   }, []);
+
+  // Cerrar el drawer con Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   // Mensajes mostrados a la derecha (todos, o filtrados por búsqueda).
   const visibles = useMemo(() => {
@@ -63,6 +74,7 @@ export default function Reader() {
     (numero: string) => {
       const m = byNum.get(numero);
       if (!m) return; // el número no corresponde a un mensaje existente
+      setMenuOpen(false); // cerrar el drawer en mobile al elegir
       if (query) setQuery(""); // limpiar filtro para poder localizarlo
       const id = anchorId(m);
       const scroll = () => {
@@ -83,11 +95,22 @@ export default function Reader() {
   return (
     <>
       <header className="header">
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-controls="guia"
+          aria-label={menuOpen ? "Cerrar índice" : "Abrir índice"}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
         <div className="header-title">
           <span className="header-mark">✦</span>
           <div>
-            <h1>Mensajes de la Virgen María del Rosario</h1>
-            <p className="header-sub">San Nicolás de los Arroyos · a Gladys Quiroga de Motta</p>
+            <h1>Mensajes de la Virgen María del Rosario de San Nicolás, y de Jesús</h1>
+            <p className="header-sub">
+              Recibidos durante las Apariciones en San Nicolás de los Arroyos, Argentina
+            </p>
           </div>
         </div>
         <div className="search">
@@ -105,8 +128,21 @@ export default function Reader() {
       </header>
 
       <div className="layout">
+        {/* Backdrop del drawer (solo mobile) */}
+        <div
+          className={`backdrop${menuOpen ? " show" : ""}`}
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+
         {/* --- Guía: Índice Temático (calco del original) --- */}
-        <aside className="sidebar">
+        <aside id="guia" className={`sidebar${menuOpen ? " open" : ""}`}>
+          <div className="drawer-head">
+            <span>Índice Temático</span>
+            <button onClick={() => setMenuOpen(false)} aria-label="Cerrar índice">
+              ✕
+            </button>
+          </div>
           {cargando ? (
             <p className="vacio">Cargando el índice…</p>
           ) : (

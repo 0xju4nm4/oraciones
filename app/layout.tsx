@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mensajes de la Virgen del Rosario de San Nicolás",
+  title: "Mensajes de la Virgen María del Rosario de San Nicolás, y de Jesús",
   description:
     "Colección completa de los mensajes de San Nicolás, con índice, temas y lectura sincronizada.",
 };

@@ -388,6 +388,21 @@ button { font-family: inherit; }
 }
 .intro strong { color: var(--blue-deep); }
 
+/* Portada: mismo tamaño/letra que título y subtítulo del header, sin negritas ni espacio entre párrafos */
+.intro-portada p { margin: 0; font-weight: 400; }
+.intro-l1 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+.intro-l2 {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
 .seccion-titulo {
   font-family: var(--font-serif);
   font-size: 15px;
@@ -495,6 +510,8 @@ button { font-family: inherit; }
   .header-mark { font-size: 22px; }
   .header h1 { font-size: 16px; line-height: 1.25; }
   .header-sub { font-size: 11px; margin-top: 2px; }
+  .intro-l1 { font-size: 16px; }
+  .intro-l2 { font-size: 11px; }
   .search { flex-basis: 100%; }
   .search input { width: 100%; max-width: none; }
 
@@ -541,6 +558,7 @@ button { font-family: inherit; }
 
 @media (max-width: 420px) {
   .header h1 { font-size: 15px; }
+  .intro-l1 { font-size: 15px; }
   .principal-inner { padding: 18px 13px 45vh; }
   .mensaje-meta { flex-wrap: wrap; gap: 6px 10px; }
 }

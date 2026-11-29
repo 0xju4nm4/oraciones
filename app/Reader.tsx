@@ -107,7 +107,7 @@ export default function Reader() {
         <div className="header-title">
           <span className="header-mark">✦</span>
           <div>
-            <h1>Mensajes de la Virgen María del Rosario de San Nicolás, y de Jesús</h1>
+            <h1>Mensajes de María del Rosario de San Nicolás, y de Jesús</h1>
             <p className="header-sub">
               Recibidos durante las Apariciones en San Nicolás de los Arroyos, Argentina
             </p>
@@ -175,11 +175,16 @@ export default function Reader() {
           <div className="principal-inner">
             {cargando && <p className="intro">Cargando los mensajes…</p>}
             {!cargando && !query && (
-              <p className="intro">
-                Colección completa de los mensajes de la Santísima Virgen y de Jesús en San Nicolás
-                (1983–1990). Elegí un tema en el índice y tocá un número para ir al mensaje. Son{" "}
-                <strong>{MENSAJES.length.toLocaleString("es")}</strong> mensajes.
-              </p>
+              <div className="intro intro-portada">
+                <p className="intro-l1">Elegí un tema en el Índice y tocá un número para ir al mensaje.</p>
+                <p className="intro-l2">
+                  Archivo Histórico de los mensajes difundidos entre 9/1983 y 2/1990.
+                </p>
+                <p className="intro-l2">
+                  Proyecto laico privado, independiente y gratuito. No pertenece ni representa al
+                  Obispado de San Nicolás ni al Santuario.
+                </p>
+              </div>
             )}
             {!cargando && query && (
               <p className="intro">
